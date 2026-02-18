@@ -1,0 +1,27 @@
+# CI/CD для ДЗ «GitLab»
+# Студент: Страхов Игорь
+
+stages:
+  - lint
+  - checks
+
+lint_vagrantfile:
+  stage: lint
+  image: ruby:3.3-alpine
+  script:
+    - echo "CI pipeline for Страхов Игорь"
+    - ruby -v
+    - ruby -c Vagrantfile
+
+check_expected_settings:
+  stage: checks
+  image: alpine:3.20
+  script:
+    - |
+        set -e
+        echo "Checking expected settings for Страхов Игорь"
+        test -f Vagrantfile
+        grep -q 'ip: "192.168.56.10"' Vagrantfile
+        grep -q 'EXTERNAL_URL="http://gitlab.localdomain"' Vagrantfile
+        grep -q 'apt-get install -y docker.io docker-compose' Vagrantfile
+        echo "OK"
